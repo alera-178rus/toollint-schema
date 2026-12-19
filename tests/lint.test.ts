@@ -59,6 +59,16 @@ test('reports duplicate required names', () => {
   assert.ok(codes(lintDocument('tool.json', document)).includes('required_duplicate'));
 });
 
+test('reports non-array required values', () => {
+  const document = tool({
+    type: 'object',
+    properties: { url: { type: 'string' } },
+    required: 'url',
+  });
+
+  assert.ok(codes(lintDocument('tool.json', document)).includes('required_type'));
+});
+
 test('walks nested object schemas', () => {
   const document = tool({
     type: 'object',
